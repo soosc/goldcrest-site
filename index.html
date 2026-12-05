@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goldcrest: meeting notes that stay yours</title>
+  <meta name="description" content="Goldcrest is an open-source meeting notetaker for macOS. It records your Zoom calls, transcribes them on your Mac, and writes notes around what you typed on a server you run yourself.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"> Goldcrest</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#organizations">For organizations</a>
+        <a href="#server">Server</a>
+        <a href="https://github.com/soosc/goldcrest-desktop">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Open source · macOS</p>
+          <h1>Meeting notes that stay yours.</h1>
+          <p class="lede">Goldcrest records your Zoom calls on your Mac and writes notes around the ones you typed. Transcripts can stay on your Mac, and the notes live on a server you run yourself.</p>
+          <div class="actions">
+            <a class="button primary" href="#download">Get the Mac app</a>
+            <a class="button" href="#server">Run the server</a>
+          </div>
+          <p class="fine">For macOS 15 or later. Free under the AGPL.</p>
+        </div>
+
+        <figure class="mock" aria-label="Illustration of the Goldcrest app recording a meeting">
+          <div class="mock-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="mock-title">Weekly planning</span>
+            <span class="rec"><span class="rec-dot"></span>Recording 23:41</span>
+          </div>
+          <div class="mock-notes">
+            <p class="h">Launch timing</p>
+            <p class="mine">· beta slips a week?</p>
+            <p class="added">Priya wants another week of testing on older Macs before the beta goes out.</p>
+            <p class="mine">· pricing — ask legal</p>
+            <p class="added">Sam will check with legal whether the annual plan needs new terms, by Friday.</p>
+            <p class="mine typing">· docs owner<span class="caret"></span></p>
+          </div>
+          <div class="mock-live">
+            <p class="label">Live transcript</p>
+            <p><b>You</b> Who's picking up the setup guide?</p>
+            <p><b>Zoom audio</b> I can take it if Sam reviews the screenshots.</p>
+          </div>
+          <figcaption>Your words in full color; what Goldcrest added in lighter text.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <h3>Record and jot</h3>
+            <p>Press record in a Zoom call. Goldcrest keeps your microphone and the call's audio as separate tracks, so it knows what you said. Type notes as you go, in any shorthand.</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h3>Transcribe</h3>
+            <p>A bundled Whisper model transcribes on your Mac, with a live preview while you talk. Your organization can choose to have its server do the transcribing instead.</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h3>Get notes</h3>
+            <p>Your server keeps every line you typed, in your words and in your order, and fills it in from the transcript: a summary, decisions, action items and follow-ups.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap features" aria-label="Features">
+      <article>
+        <h3>Your notes come first</h3>
+        <p>The notes are written around what you typed. Anything important you missed comes after, and every addition links to the part of the transcript it came from.</p>
+      </article>
+      <article>
+        <h3>Briefs before you join</h3>
+        <p>Goldcrest matches recordings to your Calendar. Before a meeting it can show the agenda, the attendees and the open action items from your recent meetings with them.</p>
+      </article>
+      <article>
+        <h3>Templates</h3>
+        <p>Built-in outlines for one-on-ones, standups, customer calls, interviews and planning. You can also write your own, or share them with everyone on your server.</p>
+      </article>
+      <article>
+        <h3>Ask your AI tools</h3>
+        <p>The server is also an MCP server, so Claude, ChatGPT and Cursor can search your meetings and list your action items, with read-only access.</p>
+      </article>
+    </section>
+
+    <section id="privacy" class="band dark">
+      <div class="wrap split">
+        <div>
+          <h2>You decide where your meetings go</h2>
+          <p>Goldcrest has no cloud service of its own. The app keeps recordings in your Library folder, and the notes live in a database on a server you run.</p>
+        </div>
+        <ul class="facts">
+          <li><b>On your Mac.</b> Audio tracks, transcripts and typed notes stay in <code>~/Library/Application Support/Goldcrest</code>. With no server connected, nothing leaves your Mac.</li>
+          <li><b>On your server.</b> The server writes notes through <a href="https://openrouter.ai">OpenRouter</a> with the models you choose. An admin can have Macs do the transcribing, so audio never goes to OpenRouter, and can turn audio uploads off altogether.</li>
+          <li><b>For as long as you choose.</b> Set how many days the server keeps recordings, and it deletes older ones every night.</li>
+          <li><b>Code you can read.</b> The app and the server are both under the AGPL, on GitHub.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="organizations" class="wrap split">
+      <div>
+        <p class="eyebrow">For organizations</p>
+        <h2>Deploy it to every Mac</h2>
+        <p>A configuration profile from your MDM tool sets the server address. On first launch each person sees sign-in with the address already filled in. They approve the Mac in their browser, the way a TV app signs in. No tokens or passwords go in the profile.</p>
+        <ul class="ticks">
+          <li>Single sign-on through any OpenID Connect provider</li>
+          <li>Admins add people and choose where audio is transcribed</li>
+          <li>Recording retention and a usage page for admins</li>
+          <li>Everyone sees only their own meetings</li>
+        </ul>
+        <p><a href="https://github.com/soosc/goldcrest#enterprise-controls">Read the enterprise setup guide →</a></p>
+      </div>
+      <div class="code-card">
+        <p class="code-label">Preference domain <code>org.goldcrest.app</code></p>
+<pre><code>&lt;key&gt;ServerURL&lt;/key&gt;
+&lt;string&gt;https://notes.example.com&lt;/string&gt;</code></pre>
+        <p class="code-label">To try it without a profile</p>
+<pre><code>defaults write org.goldcrest.app \
+  ServerURL https://notes.example.com</code></pre>
+      </div>
+    </section>
+
+    <section id="server" class="band">
+      <div class="wrap split">
+        <div>
+          <h2>Run your own server</h2>
+          <p>The server is a Rails app that runs in Docker with Postgres. Give it an OpenRouter API key, start it, and create the first account, which becomes the admin. Then connect the Mac app to it.</p>
+          <p><a href="https://github.com/soosc/goldcrest">Server source and documentation →</a></p>
+        </div>
+        <div class="code-card">
+<pre><code>git clone https://github.com/soosc/goldcrest
+cd goldcrest
+export OPENROUTER_API_KEY=...
+docker compose up -d --wait
+open http://localhost:3000</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="wrap download">
+      <h2>Get the Mac app</h2>
+      <p>Signed, notarized downloads with automatic updates are coming soon. Until then, you can build the app from source. You'll need the Xcode Command Line Tools, stable Rust and CMake.</p>
+      <div class="code-card narrow">
+<pre><code>git clone https://github.com/soosc/goldcrest-desktop
+cd goldcrest-desktop
+./script/build-app
+open dist/Goldcrest.app</code></pre>
+      </div>
+      <p class="fine">The first build downloads the Whisper model (about 60 MB) and checks it before packaging. <a href="https://github.com/soosc/goldcrest-desktop#build">More build options</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><img src="favicon.svg" alt="" width="20" height="20"> Goldcrest is free software under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a>.</p>
+      <p>
+        <a href="https://github.com/soosc/goldcrest-desktop">Mac app</a> ·
+        <a href="https://github.com/soosc/goldcrest">Server</a> ·
+        <a href="https://github.com/soosc/goldcrest-desktop/blob/master/SECURITY.md">Report a vulnerability</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
